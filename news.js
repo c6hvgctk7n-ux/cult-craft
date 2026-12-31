@@ -1,6 +1,10 @@
 'use strict';
 (()=>{
 const records=[
+{date:'2026-12-31',tag:'СООБЩЕСТВО',title:'Добавлена регистрация пользователей',description:'',image:'zone-zone4.jpg',page:'home',action:'На главную'},
+{date:'2026-12-31',tag:'СООБЩЕСТВО',title:'Добавлен счётчик пользователей онлайн',description:'',image:'zone-zone2.jpg',page:'home',action:'На главную'},
+{date:'2026-12-31',tag:'СООБЩЕСТВО',title:'Добавлено управление ролями пользователей',description:'',image:'zone-zone5.jpg',page:'home',action:'На главную'},
+{date:'2026-12-31',tag:'СООБЩЕСТВО',title:'Добавлен общий чат со смайликами',description:'',image:'zone-zone3.jpg',page:'home',action:'На главную'},
 {date:'2026-12-31',tag:'НОВОСТИ',title:'Добавлена лента новостей КПК',description:'',image:'zone-zone1.jpg',page:'news',action:'Открыть новости'},
 {date:'2026-12-31',tag:'АВТОМОБИЛИ',title:'Добавлена вкладка «Автомобили» (22 машины)',description:'',image:'zone-zone5.jpg',page:'cars',action:'Открыть автомобили'},
 {date:'2026-12-31',tag:'АРТЕФАКТЫ',title:'Добавлена вкладка «Артефакты»',description:'',image:'zone-zone7.jpg',page:'artifact',action:'Открыть артефакты'},

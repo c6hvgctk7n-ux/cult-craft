@@ -2,7 +2,7 @@
 (()=>{
 const el=id=>document.getElementById(id);
 const pages=['home','craft','trade','artifact','cars','news','plan']; const titles={home:'Главная',craft:'Крафты',trade:'Торговцы',artifact:'Артефакты',cars:'Автомобили',news:'Новости',plan:'Мой план'};
-function openPage(p,updateHash=true){if(!pages.includes(p))p='home'; const view=p==='plan'?'craft':p; for(const v of document.querySelectorAll('.view'))v.hidden=v.id!==view+'Page';document.body.dataset.view=view;document.querySelectorAll('.tabs [data-page]').forEach(x=>{x.classList.toggle('active',x.dataset.page===p);if(x.dataset.page===p)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});el('craftLayout').classList.toggle('workspace-only',p==='plan');if(p==='plan')el('navPlan').click();if(p==='craft')el('navCatalog').click();if(updateHash&&location.hash!=='#'+p)history.replaceState(null,'','#'+p);document.title='КПК CULT | '+titles[p];window.scrollTo(0,0);}
+function openPage(p,updateHash=true){if(p==='plan')p='craft';if(!pages.includes(p))p='home'; const view=p==='plan'?'craft':p; for(const v of document.querySelectorAll('.view'))v.hidden=v.id!==view+'Page';document.body.dataset.view=view;document.querySelectorAll('.tabs [data-page]').forEach(x=>{x.classList.toggle('active',x.dataset.page===p);if(x.dataset.page===p)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});el('craftLayout').classList.toggle('workspace-only',p==='plan');if(p==='plan')el('navPlan').click();if(p==='craft')el('navCatalog').click();if(updateHash&&location.hash!=='#'+p)history.replaceState(null,'','#'+p);document.title='КПК CULT | '+titles[p];window.scrollTo(0,0);}
 const svg={
 craft:'<path d="M4 20L17 7l-3-3 4-2 4 4-2 4-3 1L6 22zM3 3h4l4 4-4 4-4-4zM13 14l8 7"/>',
 trade:'<ellipse cx="9" cy="5" rx="7" ry="3"/><path d="M2 5v10a7 3 0 0014 0V5M2 10a7 3 0 0014 0M16 9c8-1 8 4 6 6M16 15c7 0 7 4 4 6H9"/>',
@@ -10,7 +10,7 @@ artifact:'<path d="M12 2l10 9-10 11L2 11zM12 2v20M2 11h20"/>',
 cars:'<path d="M4 12l2-6h12l2 6 2 2v5H2v-5zM4 12h16M6 19v3M18 19v3M5 15h3M16 15h3"/>',
 plan:'<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M8 14l3 3 5-6"/>'
 };
-const actionData=[['craft','Крафты','79 рецептов · калькулятор'],['trade','Торговцы','Сравнение цен скупки'],['artifact','Артефакты','Редкость и свойства'],['cars','Автомобили','22 машины · сравнение'],['plan','Мой план','Сборки и нужные ресурсы']];
+const actionData=[['craft','Крафты','79 рецептов · калькулятор'],['trade','Торговцы','Сравнение цен скупки'],['artifact','Артефакты','Редкость и свойства'],['cars','Автомобили','22 машины · сравнение']];
 el('homeActions').innerHTML=actionData.map(([id,n,d])=>'<button class="card action" data-page="'+id+'"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true">'+svg[id]+'</svg></span><strong>'+n+'</strong><span>'+d+'</span></button>').join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){openPage(b.dataset.page);return}const q=e.target.closest('[data-search]');if(q)searchAll(q.dataset.search)});
 window.addEventListener('hashchange',()=>openPage(location.hash.slice(1),false));function searchAll(q){q=q.trim();if(!q)return;const l=q.toLowerCase();if(window.CULT_VEHICLES.some(c=>c.name.toLowerCase().includes(l))){el('carSearch').value=q;openPage('cars');renderCars();return}if(l==='компас'||l==='артефакты'||l==='пустышки'){openPage('artifact');return}openPage('craft');el('search').value=q;el('search').dispatchEvent(new Event('input'))}
