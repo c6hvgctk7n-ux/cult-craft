@@ -1,6 +1,8 @@
 'use strict';
 (()=>{
 const records=[
+{date:'2027-01-01',tag:'КРАФТЫ',title:'Добавлен крафт красной флешки (80 рецептов)',description:'',image:'zone-zone6.jpg',page:'craft',action:'Открыть крафты'},
+{date:'2027-01-01',tag:'КРАФТЫ',title:'Добавлен просмотр результата крафта',description:'',image:'zone-zone4.jpg',page:'craft',action:'Открыть крафты'},
 {date:'2026-12-31',tag:'СООБЩЕСТВО',title:'Добавлена регистрация пользователей',description:'',image:'zone-zone4.jpg',page:'home',action:'На главную'},
 {date:'2026-12-31',tag:'СООБЩЕСТВО',title:'Добавлен счётчик пользователей онлайн',description:'',image:'zone-zone2.jpg',page:'home',action:'На главную'},
 {date:'2026-12-31',tag:'СООБЩЕСТВО',title:'Добавлено управление ролями пользователей',description:'',image:'zone-zone5.jpg',page:'home',action:'На главную'},

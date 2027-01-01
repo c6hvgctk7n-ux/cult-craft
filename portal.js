@@ -10,7 +10,7 @@ artifact:'<path d="M12 2l10 9-10 11L2 11zM12 2v20M2 11h20"/>',
 cars:'<path d="M4 12l2-6h12l2 6 2 2v5H2v-5zM4 12h16M6 19v3M18 19v3M5 15h3M16 15h3"/>',
 plan:'<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M8 14l3 3 5-6"/>'
 };
-const actionData=[['craft','Крафты','79 рецептов · калькулятор'],['trade','Торговцы','Сравнение цен скупки'],['artifact','Артефакты','Редкость и свойства'],['cars','Автомобили','22 машины · сравнение']];
+const actionData=[['craft','Крафты',window.CULT_DATA.recipes.length+' рецептов · калькулятор'],['trade','Торговцы','Сравнение цен скупки'],['artifact','Артефакты','Редкость и свойства'],['cars','Автомобили','22 машины · сравнение']];
 el('homeActions').innerHTML=actionData.map(([id,n,d])=>'<button class="card action" data-page="'+id+'"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true">'+svg[id]+'</svg></span><strong>'+n+'</strong><span>'+d+'</span></button>').join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){openPage(b.dataset.page);return}const q=e.target.closest('[data-search]');if(q)searchAll(q.dataset.search)});
 window.addEventListener('hashchange',()=>openPage(location.hash.slice(1),false));function searchAll(q){q=q.trim();if(!q)return;const l=q.toLowerCase();if(window.CULT_VEHICLES.some(c=>c.name.toLowerCase().includes(l))){el('carSearch').value=q;openPage('cars');renderCars();return}if(l==='компас'||l==='артефакты'||l==='пустышки'){openPage('artifact');return}openPage('craft');el('search').value=q;el('search').dispatchEvent(new Event('input'))}
